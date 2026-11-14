@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bnj21tbtt4dne" path="res://scripts/hud.gd" id="1_ahhtf"]
 
-[node name="HUD" type="Control" unique_id=1214094497 node_paths=PackedStringArray("heat_label")]
+[node name="HUD" type="Control" unique_id=1214094497 node_paths=PackedStringArray("heat_label", "can_lose_heat_label")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,9 +12,17 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_ahhtf")
 heat_label = NodePath("Heat")
+can_lose_heat_label = NodePath("CanLoseHeat")
 
 [node name="Heat" type="Label" parent="." unique_id=668515924]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-text = "Heat: 0%"
+text = "heat_label"
+
+[node name="CanLoseHeat" type="Label" parent="." unique_id=2011336414]
+layout_mode = 0
+offset_top = 24.0
+offset_right = 40.0
+offset_bottom = 47.0
+text = "can_lose_heat_label"

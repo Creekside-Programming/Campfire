@@ -12,6 +12,8 @@ extends CharacterBody3D
 			heat = 0
 		else:
 			heat = value
+## The amount of heat that is substracted every frame if [member can_lost_heat] is [code]true[/code]
+@export var heat_loss: float = 0.0001
 
 @export_group("Speeds")
 @export var speed: float = 5.0
@@ -20,6 +22,8 @@ extends CharacterBody3D
 
 var mouse_captured: bool = false
 var look_rotation: Vector2
+## This can be set by things like campfires to make it so default substraction of [member heat] is stopped.
+var can_lose_heat: bool = true
 
 @export_group("Nodes")
 @export var area: Area3D
@@ -61,6 +65,10 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, speed)
 
 	move_and_slide()
+	
+func _process(delta: float) -> void:
+	if can_lose_heat:
+		heat -= 0.0001
 	
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).

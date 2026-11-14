@@ -14,6 +14,9 @@ var in_large_area: bool = false
 ## This is set to [code]false[/code] when the player is in the [member small_area]
 var in_small_area: bool = false
 
+## Player
+@onready var player: Player = %Player
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -22,23 +25,25 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if in_large_area:
-		%Player.heat += LARGE_AREA_HEAT_GIVE
+		player.heat += LARGE_AREA_HEAT_GIVE
 	if in_small_area:
-		%Player.heat += SMALL_AREA_HEAT_GIVE
+		player.heat += SMALL_AREA_HEAT_GIVE
 
 
 func _on_large_area_area_entered(area: Area3D) -> void:
-	if area == %Player.area:
+	if area == player.area:
 		in_large_area = true
+		player.can_lose_heat = false
 
 func _on_large_area_area_exited(area: Area3D) -> void:
-	if area == %Player.area:
+	if area == player.area:
 		in_large_area = false
+		player.can_lose_heat = true
 
 
 func _on_small_area_area_entered(area: Area3D) -> void:
-	if area == %Player.area:
+	if area == player.area:
 		in_small_area = true
 func _on_small_area_area_exited(area: Area3D) -> void:
-	if area == %Player.area:
+	if area == player.area:
 		in_small_area = false
