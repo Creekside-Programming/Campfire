@@ -6,12 +6,7 @@ extends CharacterBody3D
 	get:
 		return heat
 	set(value):
-		if heat >= 1 and value > 0:
-			heat = 1
-		elif heat <= 0 and value < 0:
-			heat = 0
-		else:
-			heat = value
+		heat = clamp(value, 0, 1)
 ## The amount of heat that is substracted every frame if [member can_lost_heat] is [code]true[/code]
 @export var heat_loss: float = 0.0001
 
