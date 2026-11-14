@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://xqku4m6ue4l1"]
+
+[ext_resource type="Script" uid="uid://cjr2r1x3trc6j" path="res://scripts/campfire.gd" id="1_m47ar"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a0l5k"]
+albedo_color = Color(1, 0.5019608, 0, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0irtv"]
+material = SubResource("StandardMaterial3D_a0l5k")
+height = 0.6015625
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_k1eu7"]
+radius = 3.5911658
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8so65"]
+radius = 1.6952311
+
+[node name="Campfire" type="Node3D" unique_id=1000778100 node_paths=PackedStringArray("large_area", "small_area")]
+script = ExtResource("1_m47ar")
+large_area = NodePath("LargeArea")
+small_area = NodePath("SmallArea")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=893758210]
+mesh = SubResource("CylinderMesh_0irtv")
+
+[node name="LargeArea" type="Area3D" parent="." unique_id=1801386448]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LargeArea" unique_id=352132115]
+shape = SubResource("SphereShape3D_k1eu7")
+
+[node name="SmallArea" type="Area3D" parent="." unique_id=1101859135]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SmallArea" unique_id=1252453232]
+shape = SubResource("SphereShape3D_8so65")
+
+[connection signal="area_entered" from="LargeArea" to="." method="_on_large_area_area_entered"]
+[connection signal="area_exited" from="LargeArea" to="." method="_on_large_area_area_exited"]
+[connection signal="area_entered" from="SmallArea" to="." method="_on_small_area_area_entered"]
+[connection signal="area_exited" from="SmallArea" to="." method="_on_small_area_area_exited"]

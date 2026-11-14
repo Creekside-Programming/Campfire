@@ -1,6 +1,19 @@
+class_name Player
 extends CharacterBody3D
 
+@export_group("Attributes")
+@export_range(0, 1, 0.01) var heat: float = 0:
+	get:
+		return heat
+	set(value):
+		if heat >= 1 and value > 0:
+			heat = 1
+		elif heat <= 0 and value < 0:
+			heat = 0
+		else:
+			heat = value
 
+@export_group("Speeds")
 @export var speed: float = 5.0
 @export var jump_velocity: float = 4.5
 @export var look_speed: float = 0.002
@@ -8,7 +21,9 @@ extends CharacterBody3D
 var mouse_captured: bool = false
 var look_rotation: Vector2
 
-@onready var neck: Node3D = $Neck
+@export_group("Nodes")
+@export var area: Area3D
+@export var neck: Node3D
 
 func _ready() -> void:
 	look_rotation.y = rotation.y
