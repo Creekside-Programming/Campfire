@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://drg83fbgloaj2"]
+
+[ext_resource type="Texture2D" uid="uid://cfbjkqedf7uqr" path="res://icon.svg" id="1_pak88"]
+[ext_resource type="Script" uid="uid://b6ohyvdcfdsqk" path="res://scenes/main_menu/main_menu_ui.gd" id="1_ubcxh"]
+
+[node name="MainMenuUI" type="Control" unique_id=2006941684]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ubcxh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1611129093]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 126.0
+offset_top = -99.0
+offset_right = 268.0
+offset_bottom = 99.0
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=1211554333]
+layout_mode = 2
+texture = ExtResource("1_pak88")
+
+[node name="StartGame" type="Button" parent="VBoxContainer" unique_id=496813193]
+layout_mode = 2
+text = "Host Game"
+
+[node name="ConnectGame" type="Button" parent="VBoxContainer" unique_id=348514194]
+layout_mode = 2
+text = "Connect"
+
+[connection signal="pressed" from="VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="VBoxContainer/ConnectGame" to="." method="_on_connect_game_pressed"]

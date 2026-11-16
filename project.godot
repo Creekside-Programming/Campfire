@@ -11,13 +11,13 @@ config_version=5
 [application]
 
 config/name="Campfire"
-run/main_scene="uid://d24e2qfh15jso"
+run/main_scene="uid://cmrqeria11u2s"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Lobby="*uid://bvjigkiob3gsk"
+NetworkManager="*uid://c6w8t526o7ofj"
 
 [display]
 
@@ -25,6 +25,10 @@ window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
+
+[global_group]
+
+players=""
 
 [input]
 

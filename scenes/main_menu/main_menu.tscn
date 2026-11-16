@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cmrqeria11u2s"]
+
+[ext_resource type="PackedScene" uid="uid://drg83fbgloaj2" path="res://scenes/main_menu/main_menu_ui.tscn" id="1_fsom3"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vue75"]
+sky_top_color = Color(0, 0.4073893, 0.93616444, 1)
+sky_horizon_color = Color(0.5765548, 0.6393136, 1, 1)
+ground_bottom_color = Color(0.19114944, 0.0003690666, 0.47320318, 1)
+ground_horizon_color = Color(0.10185293, 0.7215243, 0.9999998, 1)
+
+[sub_resource type="Sky" id="Sky_l6cm7"]
+sky_material = SubResource("ProceduralSkyMaterial_vue75")
+
+[sub_resource type="Environment" id="Environment_ekxnf"]
+background_mode = 2
+sky = SubResource("Sky_l6cm7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hjwly"]
+albedo_color = Color(0.18039216, 0.34509805, 0, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_8so65"]
+material = SubResource("StandardMaterial3D_hjwly")
+size = Vector2(10, 10)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_k1eu7"]
+
+[node name="MainMenu" type="Node3D" unique_id=1993599186]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2086344707]
+environment = SubResource("Environment_ekxnf")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1141973479]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1615707669]
+transform = Transform3D(0.97548693, -0.006614314, 0.21995792, 0, 0.9995482, 0.03005723, -0.22005734, -0.029320434, 0.9750462, 0.7634849, 1.546199, 4.9657574)
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=991388656]
+mesh = SubResource("PlaneMesh_8so65")
+
+[node name="Floor2" type="MeshInstance3D" parent="." unique_id=1079134432]
+transform = Transform3D(1, 0, 0, 0, 0.8889332, -0.45803687, 0, 0.45803687, 0.8889332, 0, 0, -1.2212133)
+mesh = SubResource("PlaneMesh_8so65")
+
+[node name="QuotePlayer" type="MeshInstance3D" parent="." unique_id=357084122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0020602, 0)
+mesh = SubResource("CapsuleMesh_k1eu7")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1944797804]
+
+[node name="MainMenuUI" parent="CanvasLayer" unique_id=2006941684 instance=ExtResource("1_fsom3")]

@@ -9,13 +9,10 @@ const SMALL_AREA_HEAT_GIVE = 0.0008
 ## A much smaller area around the campfire that provides a large amount of heat compared to the [member large_area].
 @export var small_area: Area3D
 
-## This is set to [code]true[/code] when the player is in the [member large_area]
-var in_large_area: bool = false
-## This is set to [code]false[/code] when the player is in the [member small_area]
-var in_small_area: bool = false
-
-## Player
-@onready var player: Player = %Player
+## Players will be put in this list when they are in the [member large_area]
+var players_in_large_area: Array[Player] = []
+## Players will be put in this list when they are in the [member small_area]
+var players_in_small_area: Array[Player] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,27 +20,30 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	if in_large_area:
+func _process(_delta: float) -> void:
+	for player in players_in_large_area:
 		player.heat += LARGE_AREA_HEAT_GIVE
-	if in_small_area:
+	for player in players_in_small_area:
 		player.heat += SMALL_AREA_HEAT_GIVE
 
 
 func _on_large_area_area_entered(area: Area3D) -> void:
-	if area == player.area:
-		in_large_area = true
+	if area.get_parent().is_in_group("players"):
+		var player: Player = area.get_parent()
+		players_in_large_area.append(player)
 		player.can_lose_heat = false
-
 func _on_large_area_area_exited(area: Area3D) -> void:
-	if area == player.area:
-		in_large_area = false
+	if area.get_parent().is_in_group("players"):
+		var player: Player = area.get_parent()
+		players_in_large_area.remove_at(players_in_large_area.find(player))
 		player.can_lose_heat = true
 
 
 func _on_small_area_area_entered(area: Area3D) -> void:
-	if area == player.area:
-		in_small_area = true
+	if area.get_parent().is_in_group("players"):
+		var player: Player = area.get_parent()
+		players_in_small_area.append(player)
 func _on_small_area_area_exited(area: Area3D) -> void:
-	if area == player.area:
-		in_small_area = false
+	if area.get_parent().is_in_group("players"):
+		var player: Player = area.get_parent()
+		players_in_small_area.remove_at(players_in_small_area.find(player))

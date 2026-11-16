@@ -8,10 +8,12 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8so65"]
 
-[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck")]
+[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera") groups=["players"]]
 script = ExtResource("1_3vyb7")
 area = NodePath("Area3D")
 neck = NodePath("Neck")
+nametag = NodePath("Nametag")
+camera = NodePath("Neck/Camera3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1419500791]
 shape = SubResource("CapsuleShape3D_k1eu7")
@@ -28,3 +30,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1484853024]
 shape = SubResource("CapsuleShape3D_8so65")
+
+[node name="Nametag" type="Label3D" parent="." unique_id=2047024251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+billboard = 1
+text = "PlayerName"

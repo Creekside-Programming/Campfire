@@ -23,12 +23,26 @@ var can_lose_heat: bool = true
 @export_group("Nodes")
 @export var area: Area3D
 @export var neck: Node3D
+@export var nametag: Label3D
+@export var camera: Camera3D
+
+func _enter_tree() -> void:
+	set_multiplayer_authority(name.to_int())
 
 func _ready() -> void:
 	look_rotation.y = rotation.y
 	look_rotation.x = neck.rotation.x
+	
+	nametag.text = name
+	
+	if camera:
+		camera.current = is_multiplayer_authority()
+	else:
+		printerr("Player camera is not defined. This is very bad.")
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not is_multiplayer_authority(): return
+	
 	# Mouse capturing
 	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		capture_mouse()
@@ -40,6 +54,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		rotate_look(event.relative)
 
 func _physics_process(delta: float) -> void:
+	if not is_multiplayer_authority(): return
+	
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -61,7 +77,11 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	_sync_position.rpc(global_position)
+	
 func _process(delta: float) -> void:
+	if not is_multiplayer_authority(): return
+	
 	if can_lose_heat:
 		heat -= 0.0001
 	
@@ -85,3 +105,11 @@ func capture_mouse():
 func release_mouse():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	mouse_captured = false
+	
+@rpc("unreliable", "any_peer", "call_remote")
+func _sync_position(pos: Vector3):
+	var sender_id = multiplayer.get_remote_sender_id()
+	
+	# Only accept position updates from the peer who actually owns this character
+	if sender_id == name.to_int():
+		global_position = pos
