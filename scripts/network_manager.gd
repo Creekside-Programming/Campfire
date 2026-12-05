@@ -9,8 +9,29 @@ const PORT = 7000
 const DEFAULT_SERVER_IP = "127.0.0.1"
 const MAX_CONNECTIONS = 20
 
-var players = {}
-var player_info = {"name": "Name"}
+class PlayerInfo:
+	var name: String = "Unnamed Player"
+	
+	func _to_string() -> String:
+		return "PlayerInfo[name=%s]".format([name])
+		
+	func to_bytes() -> PackedByteArray:
+		return var_to_bytes({
+			"name": name
+		})
+
+	static func from_bytes(bytes: PackedByteArray) -> PlayerInfo:
+		var data = bytes_to_var(bytes)
+
+		var info = PlayerInfo.new()
+		info.name = data.get("name", "Unnamed Player")
+
+		return info
+
+## Player info for every connected player, key is unique peer ID
+var players: Dictionary[int, PlayerInfo] = {}
+## Player info for THIS CLIENT
+var player_info: PlayerInfo = PlayerInfo.new()
 
 var game_in_progress = false
 var current_game_scene_path = ""
@@ -49,6 +70,7 @@ func remove_multiplayer_peer():
 	multiplayer.multiplayer_peer = OfflineMultiplayerPeer.new()
 	players.clear()
 	game_in_progress = false
+	current_game_scene_path = ""
 
 @rpc("call_local", "reliable")
 func load_game(game_scene_path):
@@ -57,18 +79,37 @@ func load_game(game_scene_path):
 	get_tree().change_scene_to_file(game_scene_path)
 
 func _on_player_connected(id):
-	_register_player.rpc_id(id, player_info)
-	
-	# If a player connects while a game is running, instantly command them to load the level.
-	# The MultiplayerSpawner will then automatically sync all existing players to them.
-	if multiplayer.is_server() and game_in_progress:
-		load_game.rpc_id(id, current_game_scene_path)
+	for peer_id in players:
+		_sync_player.rpc_id(id, peer_id, players[peer_id].to_bytes())
 
+## player_data is from PlayerInfo.to_bytes()
 @rpc("any_peer", "reliable")
-func _register_player(new_player_info):
-	var new_player_id = multiplayer.get_remote_sender_id()
-	players[new_player_id] = new_player_info
-	player_connected.emit(new_player_id, new_player_info)
+func _register_player(peer_id: int, player_data: PackedByteArray):
+	if not multiplayer.is_server():
+		return
+
+	var sender_id = multiplayer.get_remote_sender_id()
+
+	if sender_id != peer_id:
+		return
+		
+	if players.has(peer_id):
+		return
+		
+	var info = PlayerInfo.from_bytes(player_data)
+
+	players[peer_id] = info
+	player_connected.emit(peer_id, info)
+
+	_sync_player.rpc(peer_id, player_data)
+
+## player_data is from PlayerInfo.to_bytes()	
+@rpc("authority", "call_remote", "reliable")
+func _sync_player(peer_id: int, player_data: PackedByteArray):
+	var info = PlayerInfo.from_bytes(player_data)
+
+	players[peer_id] = info
+	player_connected.emit(peer_id, info)
 
 func _on_player_disconnected(id):
 	players.erase(id)
@@ -76,21 +117,19 @@ func _on_player_disconnected(id):
 
 func _on_connected_ok():
 	var peer_id = multiplayer.get_unique_id()
-	players[peer_id] = player_info
-	player_connected.emit(peer_id, player_info)
+	_register_player.rpc_id(1, peer_id, player_info.to_bytes())
 
 func _on_connected_fail():
 	remove_multiplayer_peer()
 
 func _on_server_disconnected():
 	remove_multiplayer_peer()
-	players.clear()
 	server_disconnected.emit()
 
 
 func get_local_player() -> Node:
 	for player in get_tree().get_nodes_in_group("players"):
-		if player.name == str(multiplayer.get_unique_id()):
+		if player.get_multiplayer_authority() == multiplayer.get_unique_id():
 			return player
-			
+
 	return null

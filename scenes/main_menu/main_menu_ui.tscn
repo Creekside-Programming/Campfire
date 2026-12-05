@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://cfbjkqedf7uqr" path="res://icon.svg" id="1_pak88"]
 [ext_resource type="Script" uid="uid://b6ohyvdcfdsqk" path="res://scenes/main_menu/main_menu_ui.gd" id="1_ubcxh"]
+[ext_resource type="PackedScene" uid="uid://bc8oiktvgnewc" path="res://scenes/main_menu/lobby_menu.tscn" id="3_c7op6"]
 
 [node name="MainMenuUI" type="Control" unique_id=2006941684]
 layout_mode = 3
@@ -34,6 +35,10 @@ text = "Host Game"
 [node name="ConnectGame" type="Button" parent="VBoxContainer" unique_id=348514194]
 layout_mode = 2
 text = "Connect"
+
+[node name="LobbyMenu" parent="." unique_id=572743595 instance=ExtResource("3_c7op6")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="VBoxContainer/StartGame" to="." method="_on_start_game_pressed"]
 [connection signal="pressed" from="VBoxContainer/ConnectGame" to="." method="_on_connect_game_pressed"]

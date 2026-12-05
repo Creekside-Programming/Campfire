@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bc8oiktvgnewc"]
+
+[ext_resource type="Script" uid="uid://d1khwo83xiwal" path="res://scenes/main_menu/lobby_menu.gd" id="1_ac4v8"]
+[ext_resource type="PackedScene" uid="uid://cxky37a0uovuu" path="res://scenes/main_menu/player_box.tscn" id="1_jtoap"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_k1eu7"]
+
+[node name="LobbyMenu" type="Control" unique_id=572743595 node_paths=PackedStringArray("player_box_1", "player_box_2", "player_box_3", "player_box_4")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ac4v8")
+player_box_1 = NodePath("Players/PlayerBox")
+player_box_2 = NodePath("Players/PlayerBox2")
+player_box_3 = NodePath("Players/PlayerBox3")
+player_box_4 = NodePath("Players/PlayerBox4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2004364310]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15770346, 0.15770346, 0.15770343, 1)
+
+[node name="Players" type="HBoxContainer" parent="." unique_id=1335966122]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayerBox" parent="Players" unique_id=418933372 instance=ExtResource("1_jtoap")]
+layout_mode = 2
+
+[node name="PlayerBox2" parent="Players" unique_id=2057968977 instance=ExtResource("1_jtoap")]
+layout_mode = 2
+
+[node name="PlayerBox3" parent="Players" unique_id=184636244 instance=ExtResource("1_jtoap")]
+layout_mode = 2
+
+[node name="PlayerBox4" parent="Players" unique_id=853432457 instance=ExtResource("1_jtoap")]
+layout_mode = 2
+
+[node name="Campfire" type="TextureRect" parent="." unique_id=1995277105]
+editor_description = "TODO: this needs to be a pixelated campfire sprite."
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = SubResource("PlaceholderTexture2D_k1eu7")
