@@ -77,8 +77,6 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-	_sync_position.rpc(global_position)
-	
 func _process(delta: float) -> void:
 	if not is_multiplayer_authority(): return
 	
@@ -105,11 +103,3 @@ func capture_mouse():
 func release_mouse():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	mouse_captured = false
-	
-@rpc("unreliable", "any_peer", "call_remote")
-func _sync_position(pos: Vector3):
-	var sender_id = multiplayer.get_remote_sender_id()
-	
-	# Only accept position updates from the peer who actually owns this character
-	if sender_id == name.to_int():
-		global_position = pos
