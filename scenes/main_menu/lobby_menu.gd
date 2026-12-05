@@ -1,5 +1,7 @@
 extends Control
 
+const GAME_SCENE = "res://scenes/game.tscn"
+
 @export var player_box_1: PlayerBox
 @export var player_box_2: PlayerBox
 @export var player_box_3: PlayerBox
@@ -27,3 +29,9 @@ func _process(delta: float) -> void:
 		var player_info: NetworkManager.PlayerInfo = NetworkManager.players[peer_id]
 		player_boxes[i].player_name = player_info.name
 		i += 1
+
+
+func _on_start_game_pressed() -> void:
+	if not is_multiplayer_authority(): return
+	
+	NetworkManager.load_game.rpc(GAME_SCENE)

@@ -67,3 +67,20 @@ offset_right = 20.0
 grow_horizontal = 2
 grow_vertical = 0
 texture = SubResource("PlaceholderTexture2D_k1eu7")
+
+[node name="StartGame" type="Button" parent="." unique_id=1225314363]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -182.0
+offset_top = -99.0
+offset_right = -86.0
+offset_bottom = -68.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Start Game"
+
+[connection signal="pressed" from="StartGame" to="." method="_on_start_game_pressed"]

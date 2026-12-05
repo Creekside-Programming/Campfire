@@ -72,7 +72,7 @@ func remove_multiplayer_peer():
 	game_in_progress = false
 	current_game_scene_path = ""
 
-@rpc("call_local", "reliable")
+@rpc("authority", "call_local", "reliable")
 func load_game(game_scene_path):
 	game_in_progress = true
 	current_game_scene_path = game_scene_path
