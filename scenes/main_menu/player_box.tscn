@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cxky37a0uovuu"]
+
+[ext_resource type="Script" uid="uid://8ssttprt1lur" path="res://scenes/main_menu/player_box.gd" id="1_bv8vi"]
+[ext_resource type="Texture2D" uid="uid://cfbjkqedf7uqr" path="res://icon.svg" id="2_ttwce"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ttwce"]
+properties/0/path = NodePath(".:player_name")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+
+[node name="PlayerBox" type="Control" unique_id=418933372 node_paths=PackedStringArray("image", "name_label")]
+custom_minimum_size = Vector2(128, 156)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 128.0
+script = ExtResource("1_bv8vi")
+player_name = "Player Name"
+image = NodePath("ProfilePicture")
+name_label = NodePath("PlayerName")
+
+[node name="ProfilePicture" type="TextureRect" parent="." unique_id=2080933193]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.2
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -1.0
+grow_horizontal = 2
+grow_vertical = 0
+texture = ExtResource("2_ttwce")
+
+[node name="PlayerName" type="Label" parent="." unique_id=563509837]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.5
+offset_right = 49.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Player Name"
+horizontal_alignment = 1
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1959034460]
+replication_config = SubResource("SceneReplicationConfig_ttwce")
