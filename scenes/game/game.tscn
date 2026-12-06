@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://d24e2qfh15jso"]
+
+[ext_resource type="Script" uid="uid://fr8w7lxhtadt" path="res://scripts/game.gd" id="1_kelw5"]
+[ext_resource type="PackedScene" uid="uid://bhoee4gtuu42d" path="res://scenes/player.tscn" id="2_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://xqku4m6ue4l1" path="res://scenes/campfire.tscn" id="3_5i0tg"]
+[ext_resource type="PackedScene" uid="uid://dnwc30fbivne3" path="res://scenes/hud.tscn" id="4_bdhmt"]
+[ext_resource type="Terrain3DMaterial" uid="uid://b7xt8txhbr72b" path="res://scenes/game/terrain_material.res" id="5_lfrn8"]
+[ext_resource type="Terrain3DAssets" uid="uid://dvnf427b16uo5" path="res://scenes/game/terrain_assets.res" id="6_5i0tg"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_uwrxv"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_yqjtg"]
+sky_material = SubResource("ProceduralSkyMaterial_uwrxv")
+
+[sub_resource type="Environment" id="Environment_lnu2h"]
+background_mode = 2
+sky = SubResource("Sky_yqjtg")
+
+[node name="Game" type="Node3D" unique_id=1881155139]
+script = ExtResource("1_kelw5")
+player_scene = ExtResource("2_lfrn8")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2055892351]
+environment = SubResource("Environment_lnu2h")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=472672111]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="World" type="Node3D" parent="." unique_id=2069223829]
+
+[node name="Campfire" parent="World" unique_id=1000778100 instance=ExtResource("3_5i0tg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 10.282084, 0)
+
+[node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=720001009]
+_spawnable_scenes = PackedStringArray("uid://bhoee4gtuu42d")
+spawn_path = NodePath("../Players")
+
+[node name="Players" type="Node3D" parent="." unique_id=834155008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.023939, 25, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1743227584]
+
+[node name="HUD" parent="CanvasLayer" unique_id=1214094497 instance=ExtResource("4_bdhmt")]
+
+[node name="Terrain3D" type="Terrain3D" parent="." unique_id=1706387226]
+data_directory = "res://scenes/game/terrain"
+material = ExtResource("5_lfrn8")
+assets = ExtResource("6_5i0tg")
+displacement_sharpness = 0.5
+top_level = true
+metadata/_edit_lock_ = true
