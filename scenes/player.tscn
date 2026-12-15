@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bhoee4gtuu42d"]
 
 [ext_resource type="Script" uid="uid://chgyqrnjfjecd" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="PackedScene" uid="uid://d0kha0yq6e2pr" path="res://models/Adventurer.glb" id="2_g2els"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k1eu7"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_k1eu7"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_8so65"]
 
@@ -15,34 +14,40 @@ properties/0/replication_mode = 1
 properties/1/path = NodePath(".:heat")
 properties/1/spawn = true
 properties/1/replication_mode = 1
+properties/2/path = NodePath(".:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
 
-[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera") groups=["players"]]
+[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera", "model") groups=["players"]]
 script = ExtResource("1_3vyb7")
 area = NodePath("Area3D")
 neck = NodePath("Neck")
 nametag = NodePath("Nametag")
 camera = NodePath("Neck/Camera3D")
+model = NodePath("Model")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1419500791]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_k1eu7")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1087088019]
-mesh = SubResource("CapsuleMesh_k1eu7")
-
 [node name="Neck" type="Node3D" parent="." unique_id=1671396010]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Neck" unique_id=64215416]
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1480693739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1484853024]
 shape = SubResource("CapsuleShape3D_8so65")
 
 [node name="Nametag" type="Label3D" parent="." unique_id=2047024251]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0)
 billboard = 1
 text = "PlayerName"
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1284640897]
 replication_config = SubResource("SceneReplicationConfig_3vyb7")
+
+[node name="Model" parent="." unique_id=1638535598 instance=ExtResource("2_g2els")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

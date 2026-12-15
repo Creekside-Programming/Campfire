@@ -25,6 +25,7 @@ var can_lose_heat: bool = true
 @export var neck: Node3D
 @export var nametag: Label3D
 @export var camera: Camera3D
+@export var model: Node3D
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -39,6 +40,9 @@ func _ready() -> void:
 		camera.current = is_multiplayer_authority()
 	else:
 		printerr("Player camera is not defined. This is very bad.")
+	
+	if model:
+		model.visible = !is_multiplayer_authority()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority(): return
