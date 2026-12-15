@@ -4,6 +4,11 @@ extends Node3D
 
 @onready var players_container = $Players
 
+func _enter_tree() -> void:
+	# randomize the tree layout
+	# yes this will lag game when you join but idgaf
+	$ProtonScatter.global_seed = NetworkManager.game_seed
+
 func _ready():
 	NetworkManager.player_disconnected.connect(_on_player_disconnected)
 

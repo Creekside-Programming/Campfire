@@ -35,6 +35,8 @@ var player_info: PlayerInfo = PlayerInfo.new()
 
 var game_in_progress = false
 var current_game_scene_path = ""
+## Seed used for procedural tree generation, determined by the host
+var game_seed: int = 0
 
 func _ready():
 	multiplayer.peer_connected.connect(_on_player_connected)
@@ -60,6 +62,9 @@ func create_game() -> Error:
 	if error:
 		return error
 	multiplayer.multiplayer_peer = peer
+	
+	# synced by _sync_game_seed
+	game_seed = randi_range(0, 10000)
 
 	players[1] = player_info
 	player_connected.emit(1, player_info)
@@ -71,6 +76,7 @@ func remove_multiplayer_peer():
 	players.clear()
 	game_in_progress = false
 	current_game_scene_path = ""
+	game_seed = 0 # probably not necessary but whatever
 
 @rpc("authority", "call_local", "reliable")
 func load_game(game_scene_path):
@@ -81,6 +87,10 @@ func load_game(game_scene_path):
 func _on_player_connected(id):
 	for peer_id in players:
 		_sync_player.rpc_id(id, peer_id, players[peer_id].to_bytes())
+	
+	# give our new client the seed
+	if multiplayer.is_server():
+		_sync_game_seed.rpc_id(id, game_seed)
 
 ## player_data is from PlayerInfo.to_bytes()
 @rpc("any_peer", "reliable")
@@ -133,3 +143,7 @@ func get_local_player() -> Node:
 			return player
 
 	return null
+
+@rpc("authority", "call_local", "reliable")
+func _sync_game_seed(seed: int):
+	game_seed = seed

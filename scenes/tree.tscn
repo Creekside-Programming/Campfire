@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://5iud0efmhc5y"]
+
+[ext_resource type="PackedScene" uid="uid://h8y5mv8eytp" path="res://models/low-poly-tree/modified/Tree3.blend" id="1_avsvi"]
+
+[node name="Tree" type="Node3D" unique_id=1411690512]
+
+[node name="Tree3" parent="." unique_id=1256238279 instance=ExtResource("1_avsvi")]
