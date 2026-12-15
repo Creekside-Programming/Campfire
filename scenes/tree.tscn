@@ -1,7 +1,25 @@
 [gd_scene format=3 uid="uid://5iud0efmhc5y"]
 
 [ext_resource type="PackedScene" uid="uid://h8y5mv8eytp" path="res://models/low-poly-tree/modified/Tree3.blend" id="1_avsvi"]
+[ext_resource type="Script" uid="uid://nekxtrnoktgt" path="res://scripts/tree.gd" id="1_vplca"]
 
-[node name="Tree" type="Node3D" unique_id=1411690512]
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_avsvi"]
+radius = 0.7
+height = 17.147095
+
+[node name="Tree" type="Node3D" unique_id=1411690512 node_paths=PackedStringArray("body")]
+script = ExtResource("1_vplca")
+body = NodePath("RigidBody3D")
 
 [node name="Tree3" parent="." unique_id=1256238279 instance=ExtResource("1_avsvi")]
+visible = false
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=292068678]
+mass = 50.0
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1758118895]
+transform = Transform3D(0.16544007, 0, 0, 0, 0.16544007, 0, 0, 0, 0.16544007, 0.064885855, 1.4212255, 0)
+shape = SubResource("CapsuleShape3D_avsvi")
+
+[node name="Tree3" parent="RigidBody3D" unique_id=2028072151 instance=ExtResource("1_avsvi")]

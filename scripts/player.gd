@@ -25,7 +25,9 @@ var can_lose_heat: bool = true
 @export var neck: Node3D
 @export var nametag: Label3D
 @export var camera: Camera3D
-@export var model: AnimModel
+@export var model: AdventurerModel
+@export var axe_anim: AnimationPlayer
+@onready var sub_viewport_camera: Camera3D = $CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -45,6 +47,9 @@ func _ready() -> void:
 		model.visible = !is_multiplayer_authority()
 	else:
 		printerr("Player model is not defined. This is very bad.")
+	
+	# will show the contents of other player's cameras if this is not set
+	sub_viewport_camera.visible = is_multiplayer_authority()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority(): return
@@ -89,6 +94,11 @@ func _process(delta: float) -> void:
 	
 	if can_lose_heat:
 		heat -= 0.0001
+		
+	if Input.is_action_just_pressed("attack"):
+		print("{0}: ATTACK!!!!".format([name]))
+		model.attack.rpc()
+		axe_anim.play("attack_held")
 
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).

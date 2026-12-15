@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://d0kha0yq6e2pr"
-path="res://.godot/imported/Adventurer.glb-a464f5503d5cb1bc1eb9b4edb43f1a94.scn"
+path="res://.godot/imported/Adventurer.glb-8eaf99d3e2ae6c13479c3016f0953bfc.scn"
 
 [deps]
 
-source_file="res://models/Adventurer.glb"
-dest_files=["res://.godot/imported/Adventurer.glb-a464f5503d5cb1bc1eb9b4edb43f1a94.scn"]
+source_file="res://models/adventurer/Adventurer.glb"
+dest_files=["res://.godot/imported/Adventurer.glb-8eaf99d3e2ae6c13479c3016f0953bfc.scn"]
 
 [params]
 
