@@ -16,7 +16,11 @@ sky_material = SubResource("ProceduralSkyMaterial_kelw5")
 background_mode = 2
 sky = SubResource("Sky_lfrn8")
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xf2xg"]
+albedo_color = Color(0, 0.5764706, 0, 1)
+
 [sub_resource type="PlaneMesh" id="PlaneMesh_k1eu7"]
+material = SubResource("StandardMaterial3D_xf2xg")
 size = Vector2(300, 300)
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_8so65"]
