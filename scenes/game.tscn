@@ -48,15 +48,14 @@ data = PackedVector3Array(150, 0, 150, -150, 0, 150, 150, 0, -150, -150, 0, 150,
 
 [sub_resource type="Resource" id="Resource_e1j6l"]
 script = ExtResource("8_rysoc")
-amount = 75
-restrict_height = true
+amount = 500
 reference_frame = 1
 
 [sub_resource type="Resource" id="Resource_pl11u"]
 script = ExtResource("9_ssvqc")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(7.5, 360, 7.5)
-scale = Vector3(0.1, 0.1, 0.1)
+scale = Vector3(0.01, 0.01, 0.01)
 reference_frame = 2
 
 [sub_resource type="Resource" id="Resource_bhx41"]
@@ -133,6 +132,7 @@ metadata/_custom_type_script = "uid://dgqq1tf8prx5s"
 
 [node name="ScatterItem" type="Node3D" parent="ProtonScatter" unique_id=2048950753]
 script = ExtResource("12_5newe")
+source_scale_multiplier = 0.6
 path = "uid://5iud0efmhc5y"
 
 [node name="ScatterShape" type="Node3D" parent="ProtonScatter" unique_id=368745368]
