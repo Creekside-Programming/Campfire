@@ -82,7 +82,7 @@ func _process(delta: float) -> void:
 	
 	if can_lose_heat:
 		heat -= 0.0001
-	
+
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).
 ## Modifies look_rotation based on rot_input, then resets basis and rotates by look_rotation.

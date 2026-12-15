@@ -1,6 +1,6 @@
 extends Control
 
-const GAME_SCENE = "res://scenes/game.tscn"
+const GAME_SCENE = "res://scenes/game/game.tscn"
 
 @export var player_box_1: PlayerBox
 @export var player_box_2: PlayerBox
