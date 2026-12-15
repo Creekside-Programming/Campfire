@@ -77,11 +77,10 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
-		model.play_animation.rpc("Walk")
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
-		model.play_animation.rpc("Idle")
+	model.update_movement_animation.rpc(input_dir, delta)
 
 	move_and_slide()
 	
