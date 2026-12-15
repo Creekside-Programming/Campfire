@@ -25,7 +25,7 @@ var can_lose_heat: bool = true
 @export var neck: Node3D
 @export var nametag: Label3D
 @export var camera: Camera3D
-@export var model: Node3D
+@export var model: AnimModel
 
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
@@ -43,6 +43,8 @@ func _ready() -> void:
 	
 	if model:
 		model.visible = !is_multiplayer_authority()
+	else:
+		printerr("Player model is not defined. This is very bad.")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority(): return
@@ -75,9 +77,11 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * speed
 		velocity.z = direction.z * speed
+		model.play_animation.rpc("Walk")
 	else:
 		velocity.x = move_toward(velocity.x, 0, speed)
 		velocity.z = move_toward(velocity.z, 0, speed)
+		model.play_animation.rpc("Idle")
 
 	move_and_slide()
 	
