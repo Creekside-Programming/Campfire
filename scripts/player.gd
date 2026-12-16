@@ -29,6 +29,9 @@ var can_lose_heat: bool = true
 @export var axe_anim: AnimationPlayer
 @onready var sub_viewport_camera: Camera3D = $CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D
 
+## Emitted when the player uses the attack key
+signal attack
+
 func _enter_tree() -> void:
 	set_multiplayer_authority(name.to_int())
 
@@ -99,6 +102,7 @@ func _process(delta: float) -> void:
 		print("{0}: ATTACK!!!!".format([name]))
 		model.attack.rpc()
 		axe_anim.play("attack_held")
+		attack.emit()
 
 ## Rotate us to look around.
 ## Base of controller rotates around y (left/right). Head rotates around x (up/down).

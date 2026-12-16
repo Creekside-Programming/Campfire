@@ -26,7 +26,7 @@ func _ready() -> void:
 @rpc("authority", "call_local", "unreliable")
 func update_movement_animation(direction: Vector2, delta: float) -> void:
 	blend_position = blend_position.lerp(direction, delta * 8.0)
-	anim_tree.set("parameters/Movement/blend_position", blend_position)
+	anim_tree.set("parameters/BlendSpace2D/blend_position", blend_position)
 
 
 @rpc("authority", "call_local", "reliable")

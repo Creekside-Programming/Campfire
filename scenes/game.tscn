@@ -112,6 +112,8 @@ shape = SubResource("ConcavePolygonShape3D_kelw5")
 [node name="FloorCollision" type="CollisionShape3D" parent="World/Terrain/CollisionBody" unique_id=2096795101]
 shape = SubResource("ConcavePolygonShape3D_lfrn8")
 
+[node name="Logs" type="Node" parent="World" unique_id=782419700 groups=["logs"]]
+
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=720001009]
 _spawnable_scenes = PackedStringArray("uid://bhoee4gtuu42d")
 spawn_path = NodePath("../Players")

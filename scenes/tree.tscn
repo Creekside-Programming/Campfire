@@ -2,24 +2,43 @@
 
 [ext_resource type="PackedScene" uid="uid://h8y5mv8eytp" path="res://models/low-poly-tree/modified/Tree3.blend" id="1_avsvi"]
 [ext_resource type="Script" uid="uid://nekxtrnoktgt" path="res://scripts/tree.gd" id="1_vplca"]
+[ext_resource type="PackedScene" uid="uid://olqcmp8qcaq3" path="res://scenes/log.tscn" id="2_viusy"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_avsvi"]
 radius = 0.7
 height = 17.147095
 
-[node name="Tree" type="Node3D" unique_id=1411690512 node_paths=PackedStringArray("body")]
-script = ExtResource("1_vplca")
-body = NodePath("RigidBody3D")
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k1eu7"]
+radius = 0.6503906
 
-[node name="Tree3" parent="." unique_id=1256238279 instance=ExtResource("1_avsvi")]
-visible = false
-
-[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=292068678]
+[node name="Tree" type="RigidBody3D" unique_id=1074721618 node_paths=PackedStringArray("area", "lifetime", "log_spawnpoint")]
 mass = 50.0
 freeze = true
+script = ExtResource("1_vplca")
+log = ExtResource("2_viusy")
+area = NodePath("CutArea")
+lifetime = NodePath("Lifetime")
+log_spawnpoint = NodePath("LogSpawnpoint")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1758118895]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1758118895]
 transform = Transform3D(0.16544007, 0, 0, 0, 0.16544007, 0, 0, 0, 0.16544007, 0.064885855, 1.4212255, 0)
 shape = SubResource("CapsuleShape3D_avsvi")
 
-[node name="Tree3" parent="RigidBody3D" unique_id=2028072151 instance=ExtResource("1_avsvi")]
+[node name="Tree3" parent="." unique_id=2028072151 instance=ExtResource("1_avsvi")]
+
+[node name="CutArea" type="Area3D" parent="." unique_id=340383070]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CutArea" unique_id=1051113147]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("CapsuleShape3D_k1eu7")
+
+[node name="Lifetime" type="Timer" parent="." unique_id=29196615]
+wait_time = 3.0
+one_shot = true
+
+[node name="LogSpawnpoint" type="Marker3D" parent="." unique_id=660591426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[connection signal="area_entered" from="CutArea" to="." method="_on_area_3d_area_entered"]
+[connection signal="area_exited" from="CutArea" to="." method="_on_area_3d_area_exited"]
+[connection signal="timeout" from="Lifetime" to="." method="_on_lifetime_timeout"]
