@@ -15,11 +15,6 @@ extends CharacterBody3D
 @export var jump_velocity: float = 4.5
 @export var look_speed: float = 0.002
 
-var mouse_captured: bool = false
-var look_rotation: Vector2
-## This can be set by things like campfires to make it so default substraction of [member heat] is stopped.
-var can_lose_heat: bool = true
-
 @export_group("Nodes")
 @export var area: Area3D
 @export var neck: Node3D
@@ -28,6 +23,18 @@ var can_lose_heat: bool = true
 @export var model: AdventurerModel
 @export var axe_anim: AnimationPlayer
 @onready var sub_viewport_camera: Camera3D = $CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D
+## Nodes that are being carried will be added as children to this node and have their transform
+## set to match this.
+##
+## Also see [member carrying].
+@export var carry_marker: Marker3D
+
+var mouse_captured: bool = false
+var look_rotation: Vector2
+## This can be set by things like campfires to make it so default substraction of [member heat] is stopped.
+var can_lose_heat: bool = true
+## Whatever node this player is currently carrying. Should usually be the child of [member carry_marker]
+var carrying: Node3D = null
 
 ## Emitted when the player uses the attack key
 signal attack
@@ -92,6 +99,27 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
+	# [Interactable] raycast
+	# Adapted from: https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html#d-ray-casting-from-screen
+	if Input.is_action_just_pressed("interact"):
+		print("{0}: interact".format([name]))
+		var mouse_position := get_viewport().get_mouse_position()
+		var from := camera.project_ray_origin(mouse_position)
+		var to := from + camera.project_ray_normal(mouse_position) * Interactable.INTERACTION_RAY_LENGTH
+		
+		var query = PhysicsRayQueryParameters3D.create(from, to)
+		query.collision_mask = Interactable.COLLISION_LAYER
+		query.collide_with_areas = true
+		var result := get_world_3d().direct_space_state.intersect_ray(query)
+
+		if result:
+			var result_parent = result.collider.get_parent()
+			if result_parent is Interactable: # double check even though it really should be
+				print_debug("{0}: running interact on {1}".format([name, result_parent.name]))
+				result_parent._interact(self)
+			else:
+				print("Somehow, player {0} has managed to interact with an area on collision layer {1} that does not extend Interactable.".format([name, Interactable.COLLISION_LAYER]))
+	
 func _process(delta: float) -> void:
 	if not is_multiplayer_authority(): return
 	
@@ -124,3 +152,25 @@ func capture_mouse():
 func release_mouse():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	mouse_captured = false
+
+## Makes this player carry a given node
+func carry(node: Node3D) -> void:
+	# drop whatever we're carrying right now
+	if carry_marker.get_child_count() > 0:
+		## reparent whatever we're dropping to this
+		var entities = get_tree().get_first_node_in_group("entities")
+		
+		for child in carry_marker.get_children(): # should only be one child but loop thru all just in case
+			child.reparent(entities)
+			
+			if child is RigidBody3D:
+				child.freeze = false
+	
+	# make the requested node a child of [member carry_marker]
+	node.reparent(carry_marker)
+	node.transform = Transform3D.IDENTITY # no transform so it is equal to the transform of [member carry_marker]
+	
+	if node is RigidBody3D:
+		node.freeze = true
+	
+	carrying = node
