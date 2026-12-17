@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bhoee4gtuu42d"]
 
 [ext_resource type="Script" uid="uid://chgyqrnjfjecd" path="res://scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="PackedScene" uid="uid://b1txoda5acfgb" path="res://models/adventurer.tscn" id="2_g2els"]
+[ext_resource type="PackedScene" uid="uid://b1txoda5acfgb" path="res://models/adventurer/adventurer_model.tscn" id="2_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://dnwc30fbivne3" path="res://scenes/hud.tscn" id="3_qhqgy"]
+[ext_resource type="PackedScene" uid="uid://cvxpw7t54vi5x" path="res://models/axe/axe.glb" id="4_dqkch"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_k1eu7"]
 
@@ -18,13 +20,51 @@ properties/2/path = NodePath(".:rotation")
 properties/2/spawn = true
 properties/2/replication_mode = 1
 
-[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera", "model") groups=["players"]]
+[sub_resource type="Animation" id="Animation_dqkch"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportCamera3D/HeldAxe:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, -0.30963808, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_qlg0r"]
+resource_name = "attack_held"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("SubViewportCamera3D/HeldAxe:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0, -0.30963808, 0), Vector3(-1.5114552, -0.30892327, 0), Vector3(0, -0.30963808, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tuyoq"]
+_data = {
+&"RESET": SubResource("Animation_dqkch"),
+&"attack_held": SubResource("Animation_qlg0r")
+}
+
+[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera", "model", "axe_anim") groups=["players"]]
 script = ExtResource("1_3vyb7")
 area = NodePath("Area3D")
 neck = NodePath("Neck")
 nametag = NodePath("Nametag")
 camera = NodePath("Neck/Camera3D")
-model = NodePath("Adventurer")
+model = NodePath("AdventurerModel")
+axe_anim = NodePath("CanvasLayer/SubViewportContainer/SubViewport/AxeAnimationPlayer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1419500791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -34,6 +74,7 @@ shape = SubResource("CapsuleShape3D_k1eu7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Neck" unique_id=64215416]
+cull_mask = 524287
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1480693739]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -49,5 +90,39 @@ text = "PlayerName"
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=1284640897]
 replication_config = SubResource("SceneReplicationConfig_3vyb7")
 
-[node name="Adventurer" parent="." unique_id=48864055 instance=ExtResource("2_g2els")]
+[node name="AdventurerModel" parent="." unique_id=48864055 instance=ExtResource("2_qhqgy")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=351033648]
+
+[node name="HUD" parent="CanvasLayer" unique_id=1214094497 instance=ExtResource("3_qhqgy")]
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="CanvasLayer" unique_id=565541893]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="CanvasLayer/SubViewportContainer" unique_id=482551785]
+transparent_bg = true
+handle_input_locally = false
+positional_shadow_atlas_size = 4096
+size = Vector2i(1280, 720)
+render_target_update_mode = 4
+
+[node name="SubViewportCamera3D" type="Camera3D" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=156766521]
+cull_mask = 524288
+
+[node name="HeldAxe" parent="CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D" unique_id=1506273898 instance=ExtResource("4_dqkch")]
+transform = Transform3D(0.9524438, 0, -0.30471393, 0, 1, 0, 0.30471393, 0, 0.9524438, 0, 0, -0.78968155)
+
+[node name="Axe" parent="CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D/HeldAxe/RootNode" parent_id_path=PackedInt32Array(1506273898, 1292117868) index="0" unique_id=1323545098]
+transform = Transform3D(-0.5812298, 99.99831, -4.371065e-06, -61.132126, -0.35532764, -79.13745, -79.13612, -0.45996785, 61.133163, 0.59154236, 0, 0.090635955)
+layers = 524288
+
+[node name="AxeAnimationPlayer" type="AnimationPlayer" parent="CanvasLayer/SubViewportContainer/SubViewport" unique_id=2062490494]
+libraries/ = SubResource("AnimationLibrary_tuyoq")
+
+[editable path="CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D/HeldAxe"]

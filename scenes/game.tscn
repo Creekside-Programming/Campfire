@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://fr8w7lxhtadt" path="res://scripts/game.gd" id="1_kelw5"]
 [ext_resource type="PackedScene" uid="uid://bhoee4gtuu42d" path="res://scenes/player.tscn" id="2_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://xqku4m6ue4l1" path="res://scenes/campfire.tscn" id="3_5i0tg"]
-[ext_resource type="PackedScene" uid="uid://dnwc30fbivne3" path="res://scenes/hud.tscn" id="4_bdhmt"]
 [ext_resource type="Script" uid="uid://dgqq1tf8prx5s" path="res://addons/proton_scatter/src/scatter.gd" id="5_trtic"]
 [ext_resource type="Script" uid="uid://ba8jou0xje0c7" path="res://addons/proton_scatter/src/stack/modifier_stack.gd" id="6_ir15t"]
 [ext_resource type="Script" uid="uid://b5s7ggmsi8g5u" path="res://addons/proton_scatter/src/modifiers/base_modifier.gd" id="7_ca42v"]
@@ -48,7 +47,7 @@ data = PackedVector3Array(150, 0, 150, -150, 0, 150, 150, 0, -150, -150, 0, 150,
 
 [sub_resource type="Resource" id="Resource_e1j6l"]
 script = ExtResource("8_rysoc")
-amount = 75
+amount = 500
 restrict_height = true
 reference_frame = 1
 
@@ -56,7 +55,7 @@ reference_frame = 1
 script = ExtResource("9_ssvqc")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(7.5, 360, 7.5)
-scale = Vector3(0.1, 0.1, 0.1)
+scale = Vector3(0.2, 0.2, 0.2)
 reference_frame = 2
 
 [sub_resource type="Resource" id="Resource_bhx41"]
@@ -113,6 +112,8 @@ shape = SubResource("ConcavePolygonShape3D_kelw5")
 [node name="FloorCollision" type="CollisionShape3D" parent="World/Terrain/CollisionBody" unique_id=2096795101]
 shape = SubResource("ConcavePolygonShape3D_lfrn8")
 
+[node name="Logs" type="Node" parent="World" unique_id=782419700 groups=["logs"]]
+
 [node name="PlayerSpawner" type="MultiplayerSpawner" parent="." unique_id=720001009]
 _spawnable_scenes = PackedStringArray("uid://bhoee4gtuu42d")
 spawn_path = NodePath("../Players")
@@ -120,12 +121,9 @@ spawn_path = NodePath("../Players")
 [node name="Players" type="Node3D" parent="." unique_id=834155008]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.023939, 25, 0)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1743227584]
-
-[node name="HUD" parent="CanvasLayer" unique_id=1214094497 instance=ExtResource("4_bdhmt")]
-
 [node name="ProtonScatter" type="Node3D" parent="." unique_id=284781506]
 script = ExtResource("5_trtic")
+render_mode = 1
 modifier_stack = SubResource("Resource_sww3w")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
@@ -133,6 +131,7 @@ metadata/_custom_type_script = "uid://dgqq1tf8prx5s"
 
 [node name="ScatterItem" type="Node3D" parent="ProtonScatter" unique_id=2048950753]
 script = ExtResource("12_5newe")
+source_scale_multiplier = 2.0
 path = "uid://5iud0efmhc5y"
 
 [node name="ScatterShape" type="Node3D" parent="ProtonScatter" unique_id=368745368]
