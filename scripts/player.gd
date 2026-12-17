@@ -153,24 +153,97 @@ func release_mouse():
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	mouse_captured = false
 
-## Makes this player carry a given node
-func carry(node: Node3D) -> void:
-	# drop whatever we're carrying right now
-	if carry_marker.get_child_count() > 0:
-		## reparent whatever we're dropping to this
-		var entities = get_tree().get_first_node_in_group("entities")
-		
-		for child in carry_marker.get_children(): # should only be one child but loop thru all just in case
-			child.reparent(entities)
-			
-			if child is RigidBody3D:
-				child.freeze = false
+
+
+## Requests that this player carry a given node.
+func request_carry(node: Node3D) -> void:
+	if not is_multiplayer_authority():
+		return
 	
-	# make the requested node a child of [member carry_marker]
+	print_debug("Sending request for player {0} to carry node {1} to server...".format([name, node.name]))
+	
+	server_request_carry.rpc_id(1, node.get_path())
+
+## Server receives a carry request.
+@rpc("any_peer", "call_local", "reliable")
+func server_request_carry(node_path: NodePath) -> void:
+	if not multiplayer.is_server():
+		return
+
+	# Only accept requests from this player's authority.
+	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
+		return
+
+	var node := get_tree().root.get_node_or_null(node_path) as Node3D
+	if node == null:
+		return
+	
+	print_debug("Accepted carry request from {0}: sending sync_carry for node {1} to all players.".format([multiplayer.get_remote_sender_id(), node_path]))
+
+	sync_carry.rpc(node_path)
+
+## Synchronizes carrying across all peers.
+@rpc("any_peer", "call_local", "reliable")
+func sync_carry(node_path: NodePath) -> void:
+	if multiplayer.get_remote_sender_id() not in [0, 1]:
+		return
+
+	var node := get_tree().root.get_node_or_null(node_path) as Node3D
+	if node == null:
+		return
+
+	# Drop the currently carried object.
+	_drop_local()
+
+	# Pick up the requested object.
 	node.reparent(carry_marker)
-	node.transform = Transform3D.IDENTITY # no transform so it is equal to the transform of [member carry_marker]
-	
+	node.transform = Transform3D.IDENTITY
+
 	if node is RigidBody3D:
 		node.freeze = true
-	
+
 	carrying = node
+
+
+## Requests that this player drop whatever they're carrying.
+func request_drop() -> void:
+	if not is_multiplayer_authority():
+		return
+		
+	print_debug("Sending request for player {0} to drop to server...".format([name]))
+
+	server_request_drop.rpc_id(1)
+
+
+## Server receives a drop request.
+@rpc("any_peer", "call_local", "reliable")
+func server_request_drop() -> void:
+	if not multiplayer.is_server():
+		return
+
+	if multiplayer.get_remote_sender_id() != get_multiplayer_authority():
+		return
+	
+	print_debug("Accepted drop request from {0}: sending sync_drop to all players.".format([multiplayer.get_remote_sender_id()]))
+
+	sync_drop.rpc()
+
+## Synchronizes dropping across all peers.
+@rpc("any_peer", "call_local", "reliable")
+func sync_drop() -> void:
+	if multiplayer.get_remote_sender_id() not in [0, 1]:
+		return
+
+	_drop_local()
+
+## Performs the actual drop locally.
+func _drop_local() -> void:
+	for child in carry_marker.get_children():
+		var entities := get_tree().get_first_node_in_group("entities")
+
+		child.reparent(entities)
+
+		if child is RigidBody3D:
+			child.freeze = false
+
+	carrying = null
