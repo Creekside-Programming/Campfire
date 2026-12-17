@@ -98,28 +98,43 @@ func _physics_process(delta: float) -> void:
 	model.update_movement_animation.rpc(input_dir, delta)
 
 	move_and_slide()
-	
-	# [Interactable] raycast
-	# Adapted from: https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html#d-ray-casting-from-screen
-	if Input.is_action_just_pressed("interact"):
-		print("{0}: interact".format([name]))
-		var mouse_position := get_viewport().get_mouse_position()
-		var from := camera.project_ray_origin(mouse_position)
-		var to := from + camera.project_ray_normal(mouse_position) * Interactable.INTERACTION_RAY_LENGTH
-		
-		var query = PhysicsRayQueryParameters3D.create(from, to)
-		query.collision_mask = Interactable.COLLISION_LAYER
-		query.collide_with_areas = true
-		var result := get_world_3d().direct_space_state.intersect_ray(query)
 
-		if result:
-			var result_parent = result.collider.get_parent()
-			if result_parent is Interactable: # double check even though it really should be
-				print_debug("{0}: running interact on {1}".format([name, result_parent.name]))
-				result_parent._interact(self)
+	if Input.is_action_just_pressed("interact"):
+		if carrying:
+			request_drop()
+		else:
+			var success = _do_interact()
+			if success:
+				print_debug("{0}: interact successful".format([name]))
 			else:
-				print("Somehow, player {0} has managed to interact with an area on collision layer {1} that does not extend Interactable.".format([name, Interactable.COLLISION_LAYER]))
-	
+				print_debug("{0}: interact unsuccessful".format([name]))
+
+## [Interactable] raycast.
+##
+## Adapted from: https://docs.godotengine.org/en/stable/tutorials/physics/ray-casting.html#d-ray-casting-from-screen
+func _do_interact() -> bool:
+	print("{0}: interact".format([name]))
+	var mouse_position := get_viewport().get_mouse_position()
+	var from := camera.project_ray_origin(mouse_position)
+	var to := from + camera.project_ray_normal(mouse_position) * Interactable.INTERACTION_RAY_LENGTH
+		
+	var query = PhysicsRayQueryParameters3D.create(from, to)
+	query.collision_mask = Interactable.COLLISION_LAYER
+	query.collide_with_areas = true
+	var result := get_world_3d().direct_space_state.intersect_ray(query)
+
+	if result:
+		var result_parent = result.collider.get_parent()
+		if result_parent is Interactable: # double check even though it really should be
+			print_debug("{0}: running interact on {1}".format([name, result_parent.name]))
+			result_parent._interact(self)
+			return true
+		else:
+			print("Somehow, player {0} has managed to interact with an area on collision layer {1} that does not extend Interactable.".format([name, Interactable.COLLISION_LAYER]))
+			return false
+
+	return false
+
 func _process(delta: float) -> void:
 	if not is_multiplayer_authority(): return
 	
