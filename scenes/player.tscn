@@ -57,7 +57,7 @@ _data = {
 &"attack_held": SubResource("Animation_qlg0r")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera", "model", "axe_anim", "carry_marker", "synchronizer") groups=["players"]]
+[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera", "model", "axe_anim", "carry_marker") groups=["players"]]
 script = ExtResource("1_3vyb7")
 area = NodePath("Area3D")
 neck = NodePath("Neck")
@@ -66,7 +66,6 @@ camera = NodePath("Neck/Camera3D")
 model = NodePath("AdventurerModel")
 axe_anim = NodePath("CanvasLayer/SubViewportContainer/SubViewport/AxeAnimationPlayer")
 carry_marker = NodePath("CarryMarker")
-synchronizer = NodePath("MultiplayerSynchronizer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1419500791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)

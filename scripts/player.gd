@@ -28,7 +28,6 @@ extends CharacterBody3D
 ##
 ## Also see [member carrying].
 @export var carry_marker: Marker3D
-@export var synchronizer: MultiplayerSynchronizer
 
 var mouse_captured: bool = false
 var look_rotation: Vector2
