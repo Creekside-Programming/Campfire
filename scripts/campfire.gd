@@ -1,3 +1,4 @@
+class_name Campfire
 extends Node3D
 
 ## Y-value of each level of campfire.

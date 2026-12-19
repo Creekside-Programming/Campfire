@@ -28,6 +28,7 @@ extends CharacterBody3D
 ##
 ## Also see [member carrying].
 @export var carry_marker: Marker3D
+@export var synchronizer: MultiplayerSynchronizer
 
 var mouse_captured: bool = false
 var look_rotation: Vector2
@@ -262,3 +263,30 @@ func _drop_local() -> void:
 			child.freeze = false
 
 	carrying = null
+
+
+## Server entry point: forces this player to a world position (and optional yaw).
+func server_force_position(new_position: Vector3, yaw_radians: float = NAN, reset_velocity: bool = true) -> void:
+	if not multiplayer.is_server():
+		push_warning("server_force_position called on non-server peer.")
+		return
+
+	force_position.rpc(new_position, yaw_radians, reset_velocity)
+
+
+## Applies a server-authoritative position change across all peers.
+@rpc("any_peer", "call_local", "reliable")
+func force_position(new_position: Vector3, yaw_radians: float = NAN, reset_velocity: bool = true) -> void:
+	if multiplayer.get_remote_sender_id() not in [0, 1]:
+		return
+
+	global_position = new_position
+
+	if not is_nan(yaw_radians):
+		look_rotation.y = yaw_radians
+		rotation.y = yaw_radians
+
+	if reset_velocity:
+		velocity = Vector3.ZERO
+	
+	print_debug("Completed force position change on player {0}".format([name]))

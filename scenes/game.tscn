@@ -81,6 +81,7 @@ radius = 150.0
 [node name="Game" type="Node3D" unique_id=1881155139]
 script = ExtResource("1_kelw5")
 player_scene = ExtResource("2_lfrn8")
+campfire_scene = ExtResource("3_5i0tg")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1974952258]
 environment = SubResource("Environment_5i0tg")
@@ -92,7 +93,8 @@ shadow_enabled = true
 
 [node name="World" type="Node3D" parent="." unique_id=2069223829]
 
-[node name="Campfire" parent="World" unique_id=1000778100 instance=ExtResource("3_5i0tg")]
+[node name="Campfires" type="Node" parent="World" unique_id=70759898]
+unique_name_in_owner = true
 
 [node name="Terrain" type="Node" parent="World" unique_id=834510265]
 
@@ -121,7 +123,7 @@ _spawnable_scenes = PackedStringArray("uid://bhoee4gtuu42d")
 spawn_path = NodePath("../Players")
 
 [node name="Players" type="Node3D" parent="." unique_id=834155008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.023939, 25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 0.638, -125)
 
 [node name="ProtonScatter" type="Node3D" parent="." unique_id=284781506]
 script = ExtResource("5_trtic")
@@ -140,3 +142,7 @@ path = "uid://5iud0efmhc5y"
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("13_37s47")
 shape = SubResource("Resource_g8bsm")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=978251903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 1.75, -126.922)
+text = "if you see this then something broke"
