@@ -117,7 +117,7 @@ render_target_update_mode = 4
 cull_mask = 524288
 
 [node name="HeldAxe" parent="CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D" unique_id=1506273898 instance=ExtResource("4_dqkch")]
-transform = Transform3D(0.95244366, 0, -0.3047139, 0, 1, 0, 0.3047139, 0, 0.95244366, 0, 0, -0.78968155)
+transform = Transform3D(0.9524436, 0, -0.30471388, 0, 1, 0, 0.30471388, 0, 0.9524436, 0, 0, -0.78968155)
 
 [node name="Axe" parent="CanvasLayer/SubViewportContainer/SubViewport/SubViewportCamera3D/HeldAxe/RootNode" parent_id_path=PackedInt32Array(1506273898, 1292117868) index="0" unique_id=1323545098]
 transform = Transform3D(-0.5812298, 99.99831, -4.371065e-06, -61.132126, -0.35532764, -79.13745, -79.13612, -0.45996785, 61.133163, 0.59154236, 0, 0.090635955)

@@ -45,34 +45,34 @@ data = PackedVector3Array(14.7026, 25, 149.2777, 0, 25, 150, 0, 15, 150, 14.7026
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_lfrn8"]
 data = PackedVector3Array(150, 0, 150, -150, 0, 150, 150, 0, -150, -150, 0, 150, -150, 0, -150, 150, 0, -150)
 
-[sub_resource type="Resource" id="Resource_e1j6l"]
+[sub_resource type="Resource" id="Resource_kvuet"]
 script = ExtResource("8_rysoc")
 amount = 500
 restrict_height = true
 reference_frame = 1
 
-[sub_resource type="Resource" id="Resource_pl11u"]
+[sub_resource type="Resource" id="Resource_trtic"]
 script = ExtResource("9_ssvqc")
 position = Vector3(0.15, 0.15, 0.15)
 rotation = Vector3(7.5, 360, 7.5)
 scale = Vector3(0.2, 0.2, 0.2)
 reference_frame = 2
 
-[sub_resource type="Resource" id="Resource_bhx41"]
+[sub_resource type="Resource" id="Resource_ir15t"]
 script = ExtResource("10_264po")
 offset_step = 2.0
 consecutive_step_multiplier = 0.75
 restrict_height = true
 
-[sub_resource type="Resource" id="Resource_qnb83"]
+[sub_resource type="Resource" id="Resource_ca42v"]
 script = ExtResource("11_1kice")
 ray_length = 5.0
 ray_offset = 5.0
 remove_points_on_miss = false
 
-[sub_resource type="Resource" id="Resource_sww3w"]
+[sub_resource type="Resource" id="Resource_rysoc"]
 script = ExtResource("6_ir15t")
-stack = Array[ExtResource("7_ca42v")]([SubResource("Resource_e1j6l"), SubResource("Resource_pl11u"), SubResource("Resource_bhx41"), SubResource("Resource_qnb83")])
+stack = Array[ExtResource("7_ca42v")]([SubResource("Resource_kvuet"), SubResource("Resource_trtic"), SubResource("Resource_ir15t"), SubResource("Resource_ca42v")])
 
 [sub_resource type="Resource" id="Resource_g8bsm"]
 script = ExtResource("14_bt5mj")
@@ -81,6 +81,7 @@ radius = 150.0
 [node name="Game" type="Node3D" unique_id=1881155139]
 script = ExtResource("1_kelw5")
 player_scene = ExtResource("2_lfrn8")
+campfire_scene = ExtResource("3_5i0tg")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1974952258]
 environment = SubResource("Environment_5i0tg")
@@ -92,7 +93,8 @@ shadow_enabled = true
 
 [node name="World" type="Node3D" parent="." unique_id=2069223829]
 
-[node name="Campfire" parent="World" unique_id=1000778100 instance=ExtResource("3_5i0tg")]
+[node name="Campfires" type="Node" parent="World" unique_id=70759898]
+unique_name_in_owner = true
 
 [node name="Terrain" type="Node" parent="World" unique_id=834510265]
 
@@ -121,12 +123,12 @@ _spawnable_scenes = PackedStringArray("uid://bhoee4gtuu42d")
 spawn_path = NodePath("../Players")
 
 [node name="Players" type="Node3D" parent="." unique_id=834155008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.023939, 25, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 0.638, -125)
 
 [node name="ProtonScatter" type="Node3D" parent="." unique_id=284781506]
 script = ExtResource("5_trtic")
 render_mode = 1
-modifier_stack = SubResource("Resource_sww3w")
+modifier_stack = SubResource("Resource_rysoc")
 Performance/use_chunks = true
 Performance/chunk_dimensions = Vector3(15, 15, 15)
 metadata/_custom_type_script = "uid://dgqq1tf8prx5s"
@@ -140,3 +142,7 @@ path = "uid://5iud0efmhc5y"
 transform = Transform3D(1, 0, -2.98023e-08, 0, 1, 0, 2.98023e-08, 0, 1, 0, 0, 0)
 script = ExtResource("13_37s47")
 shape = SubResource("Resource_g8bsm")
+
+[node name="Label3D" type="Label3D" parent="." unique_id=978251903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 1.75, -126.922)
+text = "if you see this then something broke"

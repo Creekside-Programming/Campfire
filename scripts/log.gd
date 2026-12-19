@@ -1,3 +1,4 @@
+class_name Log
 extends Interactable
 
 func _interact(player: Player) -> void:

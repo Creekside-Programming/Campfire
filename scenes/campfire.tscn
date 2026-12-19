@@ -1,36 +1,24 @@
 [gd_scene format=3 uid="uid://xqku4m6ue4l1"]
 
 [ext_resource type="Script" uid="uid://cjr2r1x3trc6j" path="res://scripts/campfire.gd" id="1_m47ar"]
-[ext_resource type="PackedScene" uid="uid://dlouo51uo145g" path="res://models/campfire.blend" id="2_54scn"]
+[ext_resource type="PackedScene" uid="uid://tafrjkme2qfj" path="res://models/campfire/base_campfire.glb" id="2_54scn"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_k1eu7"]
-radius = 3.5911658
+[sub_resource type="SphereShape3D" id="SphereShape3D_hjwly"]
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_8so65"]
-radius = 1.6952311
-
-[node name="Campfire" type="Node3D" unique_id=1000778100 node_paths=PackedStringArray("large_area", "small_area", "light_high", "light_low")]
+[node name="Campfire" type="Node3D" unique_id=1000778100 node_paths=PackedStringArray("light_high", "light_low", "model", "area")]
 script = ExtResource("1_m47ar")
-large_area = NodePath("LargeArea")
-small_area = NodePath("SmallArea")
+position_levels = Array[float]([0.28, 0.333, 0.384, 0.422, 0.477, 0.522, 0.569, 0.624, 0.675, 0.725, 0.775])
 light_high = NodePath("LightHigh")
 light_low = NodePath("LightLow")
-
-[node name="LargeArea" type="Area3D" parent="." unique_id=1801386448]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LargeArea" unique_id=352132115]
-shape = SubResource("SphereShape3D_k1eu7")
-
-[node name="SmallArea" type="Area3D" parent="." unique_id=1101859135]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SmallArea" unique_id=1252453232]
-shape = SubResource("SphereShape3D_8so65")
-
-[node name="campfire" parent="." unique_id=1352543300 instance=ExtResource("2_54scn")]
+model = NodePath("CampfireModel")
+area = NodePath("LogCollisionArea")
 
 [node name="LightFlicker" type="Timer" parent="." unique_id=244964678]
 wait_time = 0.07
 autostart = true
+
+[node name="CampfireModel" parent="." unique_id=1989013309 instance=ExtResource("2_54scn")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 0, 0.28, 0)
 
 [node name="LightHigh" type="OmniLight3D" parent="." unique_id=1281408288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -47,8 +35,11 @@ light_energy = 5.5
 shadow_enabled = true
 omni_range = 12.0
 
-[connection signal="area_entered" from="LargeArea" to="." method="_on_large_area_area_entered"]
-[connection signal="area_exited" from="LargeArea" to="." method="_on_large_area_area_exited"]
-[connection signal="area_entered" from="SmallArea" to="." method="_on_small_area_area_entered"]
-[connection signal="area_exited" from="SmallArea" to="." method="_on_small_area_area_exited"]
+[node name="LogCollisionArea" type="Area3D" parent="." unique_id=1977938560]
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LogCollisionArea" unique_id=2069327418]
+shape = SubResource("SphereShape3D_hjwly")
+
 [connection signal="timeout" from="LightFlicker" to="." method="_on_light_flicker_timeout"]
+[connection signal="area_entered" from="LogCollisionArea" to="." method="_on_log_collision_area_area_entered"]
