@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://xqku4m6ue4l1"]
 
 [ext_resource type="Script" uid="uid://cjr2r1x3trc6j" path="res://scripts/campfire.gd" id="1_m47ar"]
-[ext_resource type="PackedScene" uid="uid://dlouo51uo145g" path="res://models/campfire.blend" id="2_54scn"]
+[ext_resource type="PackedScene" uid="uid://tafrjkme2qfj" path="res://models/campfire/base_campfire.glb" id="2_54scn"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_k1eu7"]
 radius = 3.5911658
@@ -26,11 +26,11 @@ shape = SubResource("SphereShape3D_k1eu7")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SmallArea" unique_id=1252453232]
 shape = SubResource("SphereShape3D_8so65")
 
-[node name="campfire" parent="." unique_id=1352543300 instance=ExtResource("2_54scn")]
-
 [node name="LightFlicker" type="Timer" parent="." unique_id=244964678]
 wait_time = 0.07
 autostart = true
+
+[node name="base_campfire" parent="." unique_id=1989013309 instance=ExtResource("2_54scn")]
 
 [node name="LightHigh" type="OmniLight3D" parent="." unique_id=1281408288]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
