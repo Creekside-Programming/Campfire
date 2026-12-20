@@ -46,7 +46,7 @@ func setup_players_and_campfires() -> void:
 	if num_players == 1:
 		var campfire: Campfire = campfire_scene.instantiate()
 		# default transform works fine :thumbs_up:
-		%Campfires.add_child(campfire)
+		%Campfires.add_child(campfire, true)
 		
 		var player: Player = players_container.get_child(0)
 		player.server_force_position(Vector3(
@@ -71,8 +71,8 @@ func setup_players_and_campfires() -> void:
 		# create campfire and place next to player
 		var campfire: Campfire = campfire_scene.instantiate()
 		campfire.position = target_pos
+		%Campfires.add_child(campfire, true)
 		campfire.add_owner(int(player.name))
-		%Campfires.add_child(campfire)
 		
 		var yaw := NAN
 		if spawn_look_at_center:

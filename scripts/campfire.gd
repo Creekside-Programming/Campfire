@@ -67,6 +67,8 @@ func update_home_icon_visibility() -> void:
 	else:
 		print("{0}: Cannot set home_icon visiblity when home_icon is null.".format([name]))
 
+
+@rpc("authority", "call_local", "reliable")
 func add_owner(peer_id: int) -> void:
 	if peer_id not in _owners:
 		_owners.append(peer_id)
@@ -75,8 +77,22 @@ func add_owner(peer_id: int) -> void:
 		update_home_icon_visibility()
 
 
+@rpc("authority", "call_local", "reliable")
 func remove_owner(peer_id: int) -> void:
 	_owners.erase(peer_id)
 	
 	if is_node_ready():
 		update_home_icon_visibility()
+
+
+@rpc("authority", "call_local", "reliable")
+func sync_owners(owners: Array[int]) -> void:
+	_owners = owners.duplicate()
+	update_home_icon_visibility()
+
+
+## shitty solution for fixing bug where non-host clients will not own their own campfires
+func _on_sync_timer_timeout() -> void:
+	if not multiplayer.is_server():
+		return
+	sync_owners.rpc(_owners)

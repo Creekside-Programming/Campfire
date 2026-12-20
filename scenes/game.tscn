@@ -96,6 +96,10 @@ shadow_enabled = true
 [node name="Campfires" type="Node" parent="World" unique_id=70759898]
 unique_name_in_owner = true
 
+[node name="CampfireSpawner" type="MultiplayerSpawner" parent="World" unique_id=1465581115]
+_spawnable_scenes = PackedStringArray("uid://xqku4m6ue4l1")
+spawn_path = NodePath("../Campfires")
+
 [node name="Terrain" type="Node" parent="World" unique_id=834510265]
 
 [node name="FloorMesh" type="MeshInstance3D" parent="World/Terrain" unique_id=1576665316]
