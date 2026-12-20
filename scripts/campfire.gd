@@ -9,6 +9,7 @@ extends Node3D
 @export var light_low: Light3D
 @export var model: Node3D
 @export var area: Area3D
+@export var home_icon: Sprite3D
 
 ## Campfire level.
 var level: int = 0
@@ -16,14 +17,18 @@ var level: int = 0
 var max_size: int:
 	get:
 		return position_levels.size() - 1
-
+## Array of peer IDs of the people who own this campfire.
+##
+## See [method add_owner] and [method remove_owner] for modifying this property.
+var _owners: Array[int]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_level(level) # make sure our transforms are all correct even for level 0
 	
 	area.collision_mask = Interactable.COLLISION_LAYER # make sure this is set to the one for interactables since the area on the log is also set to this
-
+	
+	update_home_icon_visibility()
 
 ## Inverts visibility of [member light_high] and [member light_low] to make a flickering effect.
 func _on_light_flicker_timeout() -> void:
@@ -54,3 +59,24 @@ func _on_log_collision_area_area_entered(area: Area3D) -> void:
 		set_level(level + 1)
 		
 		log.queue_free()
+
+
+func update_home_icon_visibility() -> void:
+	if home_icon:
+		home_icon.visible = multiplayer.get_unique_id() in _owners
+	else:
+		print("{0}: Cannot set home_icon visiblity when home_icon is null.".format([name]))
+
+func add_owner(peer_id: int) -> void:
+	if peer_id not in _owners:
+		_owners.append(peer_id)
+	
+	if is_node_ready():
+		update_home_icon_visibility()
+
+
+func remove_owner(peer_id: int) -> void:
+	_owners.erase(peer_id)
+	
+	if is_node_ready():
+		update_home_icon_visibility()

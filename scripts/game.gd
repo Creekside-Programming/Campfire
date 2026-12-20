@@ -70,6 +70,7 @@ func setup_players_and_campfires() -> void:
 		# create campfire and place next to player
 		var campfire: Campfire = campfire_scene.instantiate()
 		campfire.position = target_pos
+		campfire.add_owner(int(player.name))
 		%Campfires.add_child(campfire)
 		
 		var yaw := NAN
