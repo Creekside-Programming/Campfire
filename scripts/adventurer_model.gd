@@ -32,3 +32,9 @@ func update_movement_animation(direction: Vector2, delta: float) -> void:
 @rpc("authority", "call_local", "reliable")
 func attack() -> void:
 	anim_tree.set("parameters/Attack/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+## note: this is unreliable because this is set every physics frame
+@rpc("authority", "call_local", "unreliable")
+func set_movement_speed_scale(speed_scale: float) -> void:
+	anim_tree.set("parameters/MovementTimeScale/scale", speed_scale)

@@ -37,8 +37,14 @@ var can_lose_heat: bool = true
 ## Whatever node this player is currently carrying. Should usually be the child of [member carry_marker]
 var carrying: Node3D = null
 
+## Default [member camera] FOV.
 const DEFAULT_FOV := 75.0
+## [member camera] FOV when sprinting.
 const SPRINTING_FOV := 85.0
+## Default [member model] movement animation time scale.
+const DEFAULT_MOVEMENT_TIME_SCALE := 1.35
+## [member model] movement time scale when sprinting.
+const SPRINTING_MOVEMENT_TIME_SCALE := 2.0
 
 ## Emitted when the player uses the attack key
 signal attack
@@ -98,8 +104,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_pressed("sprint"):
 		applied_speed *= sprint_speed_multiplier
 		set_fov(SPRINTING_FOV)
+		model.set_movement_speed_scale.rpc(SPRINTING_MOVEMENT_TIME_SCALE)
 	else:
 		set_fov(DEFAULT_FOV)
+		model.set_movement_speed_scale.rpc(DEFAULT_MOVEMENT_TIME_SCALE)
 	
 	if direction:
 		velocity.x = direction.x * applied_speed
