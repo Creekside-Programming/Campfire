@@ -12,6 +12,7 @@ extends CharacterBody3D
 
 @export_group("Speeds")
 @export var speed: float = 5.0
+@export var sprint_speed_multiplier: float = 1.5
 @export var jump_velocity: float = 4.5
 @export var look_speed: float = 0.002
 
@@ -35,6 +36,9 @@ var look_rotation: Vector2
 var can_lose_heat: bool = true
 ## Whatever node this player is currently carrying. Should usually be the child of [member carry_marker]
 var carrying: Node3D = null
+
+const DEFAULT_FOV := 75.0
+const SPRINTING_FOV := 85.0
 
 ## Emitted when the player uses the attack key
 signal attack
@@ -89,12 +93,20 @@ func _physics_process(delta: float) -> void:
 	# As good practice, you should replace UI actions with custom gameplay actions.
 	var input_dir := Input.get_vector("left", "right", "forward", "backward")
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
+	
+	var applied_speed = speed
+	if Input.is_action_pressed("sprint"):
+		applied_speed *= sprint_speed_multiplier
+		set_fov(SPRINTING_FOV)
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
+		set_fov(DEFAULT_FOV)
+	
+	if direction:
+		velocity.x = direction.x * applied_speed
+		velocity.z = direction.z * applied_speed
+	else:
+		velocity.x = move_toward(velocity.x, 0, applied_speed)
+		velocity.z = move_toward(velocity.z, 0, applied_speed)
 	model.update_movement_animation.rpc(input_dir, delta)
 
 	move_and_slide()
@@ -289,3 +301,8 @@ func force_position(new_position: Vector3, yaw_radians: float = NAN, reset_veloc
 		velocity = Vector3.ZERO
 	
 	print_debug("Completed force position change on player {0}".format([name]))
+
+## Sets [member camera] FOV but with a tween.
+func set_fov(fov: float) -> void:
+	var tween = get_tree().create_tween()
+	tween.tween_property(camera, "fov", fov, 0.1)
