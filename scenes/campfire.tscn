@@ -2,9 +2,17 @@
 
 [ext_resource type="Script" uid="uid://cjr2r1x3trc6j" path="res://scripts/campfire.gd" id="1_m47ar"]
 [ext_resource type="PackedScene" uid="uid://tafrjkme2qfj" path="res://models/campfire/base_campfire.glb" id="2_54scn"]
+[ext_resource type="Shader" uid="uid://dhf4qmi1ad602" path="res://shaders/home_icon.gdshader" id="3_8pk5p"]
 [ext_resource type="Texture2D" uid="uid://by1iudd484mjt" path="res://sprites/Home_free_icon.svg" id="3_yfrnb"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_hjwly"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1v5ef"]
+render_priority = 1
+shader = ExtResource("3_8pk5p")
+shader_parameter/texture_albedo = ExtResource("3_yfrnb")
+shader_parameter/sprite_scale = 0.25
+shader_parameter/sprite_color = Vector3(1, 0.3, 0)
 
 [node name="Campfire" type="Node3D" unique_id=1000778100 node_paths=PackedStringArray("light_high", "light_low", "model", "area", "home_icon")]
 script = ExtResource("1_m47ar")
@@ -43,8 +51,36 @@ collision_mask = 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="LogCollisionArea" unique_id=2069327418]
 shape = SubResource("SphereShape3D_hjwly")
 
-[node name="HomeIcon" type="Sprite3D" parent="." unique_id=562404013]
-transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 5.6335754, 0)
+[node name="HomeIcon" type="Node3D" parent="." unique_id=1955005546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, 0)
+
+[node name="HomeIconColor" type="Sprite3D" parent="HomeIcon" unique_id=562404013]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_1v5ef")
+billboard = 1
+texture = ExtResource("3_yfrnb")
+
+[node name="HomeIconUp" type="Sprite3D" parent="HomeIcon" unique_id=160447171]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+offset = Vector2(0, 20)
+billboard = 1
+texture = ExtResource("3_yfrnb")
+
+[node name="HomeIconDown" type="Sprite3D" parent="HomeIcon" unique_id=1916211794]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+offset = Vector2(0, -20)
+billboard = 1
+texture = ExtResource("3_yfrnb")
+
+[node name="HomeIconLeft" type="Sprite3D" parent="HomeIcon" unique_id=1783748985]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+offset = Vector2(20, 0)
+billboard = 1
+texture = ExtResource("3_yfrnb")
+
+[node name="HomeIconRight" type="Sprite3D" parent="HomeIcon" unique_id=637699316]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+offset = Vector2(-20, 0)
 billboard = 1
 texture = ExtResource("3_yfrnb")
 

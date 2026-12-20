@@ -9,7 +9,7 @@ extends Node3D
 @export var light_low: Light3D
 @export var model: Node3D
 @export var area: Area3D
-@export var home_icon: Sprite3D
+@export var home_icon: Node3D
 
 ## Campfire level.
 var level: int = 0

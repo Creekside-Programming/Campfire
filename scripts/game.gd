@@ -54,6 +54,7 @@ func setup_players_and_campfires() -> void:
 			campfire.position.y,
 			campfire.position.z
 		))
+		campfire.add_owner(int(player.name))
 		
 		print("{0}: Setup players and campfires in singleplayer arrangement.".format([name]))
 		return
