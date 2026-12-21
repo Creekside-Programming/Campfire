@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://b0ynj13535hkb"]
+
+[ext_resource type="Script" uid="uid://ghlo8jn7ynne" path="res://scripts/teamup_menu.gd" id="1_uv32b"]
+
+[node name="TeamupMenu" type="Control" unique_id=40424572]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_uv32b")
+
+[node name="ConfirmContainer" type="PanelContainer" parent="." unique_id=1774146788]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -52.0
+offset_right = 256.0
+offset_bottom = 52.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ConfirmContainer" unique_id=468208253]
+layout_mode = 2
+
+[node name="Question" type="Label" parent="ConfirmContainer/VBoxContainer" unique_id=1223496929]
+layout_mode = 2
+text = "Do you want to form a team with"
+
+[node name="PlayerName" type="Label" parent="ConfirmContainer/VBoxContainer" unique_id=1199286882]
+layout_mode = 2
+text = "<name>?"
+
+[node name="Yes" type="Label" parent="ConfirmContainer/VBoxContainer" unique_id=1147926530]
+layout_mode = 2
+text = "Y - yes"
+
+[node name="No" type="Label" parent="ConfirmContainer/VBoxContainer" unique_id=389351820]
+layout_mode = 2
+text = "N - no"
+
+[node name="RequestSentContainer" type="PanelContainer" parent="." unique_id=871762753]
+visible = false
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 105.0
+offset_bottom = 20.0
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="RequestSentContainer" unique_id=2098899623]
+layout_mode = 2
+text = "Request sent."
+
+[node name="RequestContainer" type="PanelContainer" parent="." unique_id=201599559]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -52.0
+offset_right = 274.0
+offset_bottom = 52.0
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RequestContainer" unique_id=1008768409]
+visible = false
+layout_mode = 2
+
+[node name="Sent" type="Label" parent="RequestContainer/VBoxContainer" unique_id=1489946887]
+layout_mode = 2
+text = "<name> has sent you a team invite."
+
+[node name="Label" type="Label" parent="RequestContainer/VBoxContainer" unique_id=1778447863]
+layout_mode = 2
+text = "Accept?"
+
+[node name="Yes" type="Label" parent="RequestContainer/VBoxContainer" unique_id=1536879907]
+layout_mode = 2
+text = "Y - yes"
+
+[node name="No" type="Label" parent="RequestContainer/VBoxContainer" unique_id=2070252470]
+layout_mode = 2
+text = "N - no"

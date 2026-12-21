@@ -25,6 +25,8 @@ func _ready():
 			players_container.add_child(scene)
 		
 		setup_players_and_campfires()
+	
+	TeamupManager.team_formed.connect(_team_formed)
 
 func _on_player_disconnected(peer_id):
 	var node_name = str(peer_id)
@@ -95,3 +97,41 @@ func _yaw_looking_at(from_pos: Vector3, to_pos: Vector3) -> float:
 		return NAN
 	# Matches Node3D.look_at(..., Vector3.UP), which points local -Z at to_pos.
 	return atan2(-dir.x, -dir.z)
+
+
+func get_player_from_id(id: int) -> Player:
+	for player: Player in players_container:
+		if player.get_id() == id:
+			return player
+	
+	return null
+
+
+func get_campfire_from_player(player: Player) -> Campfire:
+	var player_id: int = player.get_id()
+	for campfire: Campfire in %Campfires:
+		if player_id in campfire.owners:
+			return campfire
+	
+	return null
+
+## [signal TeamupManager.team_formed]
+func _team_formed(player_1_id: int, player_2_id: int):
+	# TODO IMMEDIATELY: IF ONE PLAYER HAS A CAMPFIRE WITH MULTIPLE OWNERS MOVE THEM ALL
+	var player_1_campfire = get_campfire_from_player(get_player_from_id(player_1_id))
+	var player_2_campfire = get_campfire_from_player(get_player_from_id(player_2_id))
+	
+	# remove owners from both campfires: they will both be added to the new one later
+	player_1_campfire.remove_owner(player_1_id)
+	player_2_campfire.remove_owner(player_2_id)
+	
+	var new_campfire: Campfire = null
+	if player_1_campfire.level > player_2_campfire:
+		new_campfire = player_1_campfire
+	elif player_2_campfire.level > player_1_campfire:
+		new_campfire = player_2_campfire
+	else:
+		new_campfire = player_1_campfire
+	
+	new_campfire.add_owner(player_1_id)
+	new_campfire.add_owner(player_2_id)

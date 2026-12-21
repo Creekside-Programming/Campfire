@@ -1,5 +1,18 @@
 class_name Player
 extends CharacterBody3D
+## Player node.
+##
+## Teamup system: 
+## 1: Hey, do you want to team? (sends [method _interact])
+## 2: Yeah, are you sure you want to do that? (sends [method confirm_teamup])
+## 1: Yep, I want to team up with you! (presses Y on confirm container, emitting confirmed signal from [TeamupMenu])
+## 2: Ok, me too! (presses Y on request container, emitting request_accepted signal from [TeamupMenu])
+##
+## [b]Note:[/b] Although [code]Player[/code] does not extend [Interactable], it serves as one
+## only on clients that are not this node's authority. That means that for the current client,
+## their player is [b]not[/b] interactable, but for all other players it [b]is[/b] interactable.
+## We need the player to be interactable for the teamup feature. It isn't a "real" interactable
+## because [Interactable] extends [Node3D] and this class extends [CharacterBody3D]
 
 @export_group("Attributes")
 @export_range(0, 1, 0.01) var heat: float = 0:
@@ -29,6 +42,7 @@ extends CharacterBody3D
 ##
 ## Also see [member carrying].
 @export var carry_marker: Marker3D
+@export var hud: HUD
 
 var mouse_captured: bool = false
 var look_rotation: Vector2
@@ -70,6 +84,11 @@ func _ready() -> void:
 	
 	# will show the contents of other player's cameras if this is not set
 	sub_viewport_camera.visible = is_multiplayer_authority()
+	
+	if is_multiplayer_authority():
+		area.collision_layer = 0 # we don't want to accidentally interact with ourselves
+	else:
+		area.collision_layer = Interactable.COLLISION_LAYER
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not is_multiplayer_authority(): return
@@ -144,8 +163,11 @@ func _do_interact() -> bool:
 	var result := get_world_3d().direct_space_state.intersect_ray(query)
 
 	if result:
-		var result_parent = result.collider.get_parent()
-		if result_parent is Interactable: # double check even though it really should be
+		var result_parent: Node = result.collider.get_parent()
+		# instead of checking if nodeis Interactable do this instead since Player is not
+		# an Interactable but still has an _interact for teamup
+		# this is a shit solution but today is the due date .-.
+		if result_parent.has_method("_interact"): # double check even though it really should be
 			print_debug("{0}: running interact on {1}".format([name, result_parent.name]))
 			result_parent._interact(self)
 			return true
@@ -154,6 +176,7 @@ func _do_interact() -> bool:
 			return false
 
 	return false
+
 
 func _process(delta: float) -> void:
 	if not is_multiplayer_authority(): return
@@ -314,3 +337,21 @@ func force_position(new_position: Vector3, yaw_radians: float = NAN, reset_veloc
 func set_fov(fov: float) -> void:
 	var tween = get_tree().create_tween()
 	tween.tween_property(camera, "fov", fov, 0.1)
+
+
+## Return the peer ID of this player.
+func get_id() -> int:
+	return int(name)
+
+## Function to run when this node is interacted with.
+##
+## [param player]: the player that has interacted with us.
+func _interact(player: Player) -> void:
+	player.confirm_teamup.rpc_id(player.get_id(), self)
+
+## [param player]: the player you are trying to team up with
+@rpc("any_peer", "call_local", "reliable")
+func confirm_teamup(player: Player) -> void:
+	print("This is running on {0}: Player {1} has tried to team up with player {2}".format([str(multiplayer.get_unique_id()), name, player.name]))
+	
+	hud.teamup_menu.setup_confirm_container(player.get_id())

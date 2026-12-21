@@ -57,15 +57,16 @@ _data = {
 &"attack_held": SubResource("Animation_qlg0r")
 }
 
-[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera", "model", "axe_anim", "carry_marker") groups=["players"]]
+[node name="Player" type="CharacterBody3D" unique_id=683535375 node_paths=PackedStringArray("area", "neck", "nametag", "camera", "model", "axe_anim", "carry_marker", "hud") groups=["players"]]
 script = ExtResource("1_3vyb7")
-area = NodePath("Area3D")
+area = NodePath("InteractionArea")
 neck = NodePath("Neck")
 nametag = NodePath("Nametag")
 camera = NodePath("Neck/Camera3D")
 model = NodePath("AdventurerModel")
 axe_anim = NodePath("CanvasLayer/SubViewportContainer/SubViewport/AxeAnimationPlayer")
 carry_marker = NodePath("CarryMarker")
+hud = NodePath("CanvasLayer/HUD")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1419500791]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -77,10 +78,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
 [node name="Camera3D" type="Camera3D" parent="Neck" unique_id=64215416]
 cull_mask = 524287
 
-[node name="Area3D" type="Area3D" parent="." unique_id=1480693739]
+[node name="InteractionArea" type="Area3D" parent="." unique_id=1480693739]
+editor_description = "collision_layer is set programmatically and depends on who the authority of the player is."
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 0
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1484853024]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=1484853024]
 shape = SubResource("CapsuleShape3D_8so65")
 
 [node name="Nametag" type="Label3D" parent="." unique_id=2047024251]
