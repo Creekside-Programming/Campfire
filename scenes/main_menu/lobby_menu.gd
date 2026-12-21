@@ -26,8 +26,7 @@ func _process(delta: float) -> void:
 		if i > player_boxes.size() - 1:
 			printerr("Too many players are connected for the lobby menu to display!")
 			continue
-		var player_info: NetworkManager.PlayerInfo = NetworkManager.players[peer_id]
-		player_boxes[i].player_name = player_info.name
+		player_boxes[i].player_name = str(peer_id)
 		i += 1
 
 

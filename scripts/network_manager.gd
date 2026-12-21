@@ -48,13 +48,39 @@ func _ready():
 func join_game(address = "") -> Error:
 	if address.is_empty():
 		address = DEFAULT_SERVER_IP
-	var peer = ENetMultiplayerPeer.new()
-	var error = peer.create_client(address, PORT)
-	if error:
+
+	var peer := ENetMultiplayerPeer.new()
+	var error := peer.create_client(address, PORT)
+
+	if error != OK:
 		return error
+
 	multiplayer.multiplayer_peer = peer
-	
-	return OK
+
+	var result: Error = await _wait_for_connection()
+
+	if result != OK:
+		multiplayer.multiplayer_peer = null
+
+	return result
+
+
+func _wait_for_connection() -> Error:
+	var result: Array[Error] = []
+
+	var on_connected := func() -> void:
+		result.append(OK)
+
+	var on_failed := func() -> void:
+		result.append(ERR_CANT_CONNECT)
+
+	multiplayer.connected_to_server.connect(on_connected, CONNECT_ONE_SHOT)
+	multiplayer.connection_failed.connect(on_failed, CONNECT_ONE_SHOT)
+
+	while result.is_empty():
+		await get_tree().process_frame
+
+	return result[0]
 
 func create_game() -> Error:
 	var peer = ENetMultiplayerPeer.new()
