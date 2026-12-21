@@ -13,10 +13,6 @@ extends Node3D
 
 ## Campfire level.
 var level: int = 0
-## Maximum level of the campfire. Calculated using [member position_levels] array size.
-var max_size: int:
-	get:
-		return position_levels.size() - 1
 ## Array of peer IDs of the people who own this campfire.
 ##
 ## See [method add_owner] and [method remove_owner] for modifying this property.
@@ -36,19 +32,18 @@ func _on_light_flicker_timeout() -> void:
 	light_low.visible = !light_low.visible
 
 func set_level(p_level: int) -> void:
-	if p_level > max_size:
-		printerr("{0}: Campfire level {1} exceeds max level size of {2}".format([name, p_level, max_size]))
-		return
-	
 	var scale_increment = p_level * 0.5
-	
+
 	model.scale = Vector3(3, 3, 3) + Vector3(scale_increment, scale_increment, scale_increment)
-	
+
 	var collision_shape: CollisionShape3D = area.get_child(0)
 	(collision_shape.shape as SphereShape3D).radius = model.scale.x / 3
-	
-	model.position.y = position_levels[p_level]
-	
+
+	if p_level <= 10:
+		model.position.y = position_levels[p_level]
+	else:
+		model.position.y = 0.775 + (p_level - 10) * 0.05
+
 	level = p_level
 
 
